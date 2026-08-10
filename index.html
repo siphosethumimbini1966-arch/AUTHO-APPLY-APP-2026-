@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoApply - University Application System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .next-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin: 20px 0;
+            padding: 14px 18px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.4s ease, transform 0.2s ease;
+            animation: pulseBlue 3s ease-in-out infinite;
+        }
+        .next-btn:hover {
+            transform: translateY(-1px);
+        }
+        @keyframes pulseBlue {
+            0%, 100% { background: #0ea5e9; }
+            50% { background: #2563eb; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">AutoApply</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#apply">Apply</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#bursaries" onclick="toggleBursaries(); return false;">Bursaries</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+<section class="header section-step active" id="home">
+
+    <div class="overlay"></div>
+
+    <div class="hero-text">
+        <h1>Applications for 2027 Are Now Open
+        </h1>
+
+        <p>
+            Apply to your dream university with AutoApply.
+            Fast, secure and simple online applications.
+        </p>
+
+        <a href="#about" class="start-btn">
+            Apply Now
+        </a>
+    </div>
+
+</section>
+
+    <!-- ABOUT SECTION (UPDATED) -->
+<section class="about section-step" id="about">
+
+  <div class="about-header">
+    <h2>Why Choose AutoApply</h2>
+    <p>
+      A smarter way to apply to universities. One platform, multiple applications,
+      zero stress.
+    </p>
+    <div style="margin: 20px auto 0; max-width: 720px; padding: 18px 22px; border-radius: 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.25); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);">
+      <p style="margin: 0; color: #7dd3fc; font-weight: 700; line-height: 1.6;">
+        POPIA Act:  The POPIA Act (Protection of Personal Information Act, 2013)  We promise to protect your personal information and process it responsibly and securely.
+      </p>
+    </div>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-card">
+      <h3>📋 Simple Applications</h3>
+      <p>
+        Complete one form and apply to multiple universities instantly without repeating information.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>📊 Real-Time Tracking</h3>
+      <p>
+        Stay updated with live application status, deadlines, and decisions in one place.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🔒 Secure Platform</h3>
+      <p>
+        Your data is encrypted and safely stored with industry-standard protection.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- APPLICATION FORM SECTION -->
+    <section class="form-section section-step" id="apply">
+        <div class="form-container">
+            <h1>AutoApply Application Form</h1>
+
+            <form onsubmit="return validateDeclaration()">
+
+                <div id="form-step-1" class="form-step active">
+                <!-- Personal Information -->
+                <h2>Personal Information</h2>
+
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" placeholder="Enter your first name" required>
+
+                <label for="surname">Surname</label>
+                <input type="text" id="surname" placeholder="Enter your surname" required>
+
+                <label for="othernames">Other Names / Initials</label>
+                <input type="text" id="othernames" placeholder="Optional">
+
+                <label for="idnumber">ID Number</label>
+                <input type="text" id="idnumber" placeholder="Enter your ID number" required>
+
+
+   <!-- Next of Kin -->
+                <h2>Next of Kin</h2>
+
+                <label for="guardian">Guardian Name</label>
+                <input type="text" id="guardian" placeholder="Enter guardian's name" required>
+
+                <label for="relationship">Relationship</label>
+                <input type="text" id="relationship" placeholder="e.g., Parent, Aunt, etc." required>
+
+                <label for="kinphone">Phone Number</label>
+                <input type="text" id="kinphone" placeholder="Enter guardian's phone number" required>
+
+
+
+
+                <!-- Contact Details -->
+                <h2>Contact Details</h2>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" placeholder="Enter your phone number" required>
+
+                <label for="address">Home Address</label>
+                <input type="text" id="address" placeholder="Enter your home address" required>
+
+                <!-- School Information -->
+                <h2>School Information</h2>
+
+                <label for="school">High School Name</label>
+                 <select id="School" required>
+  <option value="" disabled selected>Select High School</option>
+  <option value="Camalaza Secondary School">Camalaza Secondary School</option>
+  <option value="Joseph Matsebula Secondary School">Joseph Matsebula Secondary School</option>
+  <option value="Langeloop Secondary School">Langeloop Secondary School</option>
+  <option value="Mjokwane Secondary School">Mjokwane Secondary School</option>
+  <option value="Nkomazi High School">Nkomazi High School</option>
+  <option value="Phakane Secondary School">Phakane Secondary School</option>
+  <option value="Shongwe Secondary School">Shongwe Secondary School</option>
+  <option value="Sitintile Secondary School">Sitintile Secondary School</option>
+  <option value="Vukuzithathe Secondary School">Vukuzithathe Secondary School</option>
+</select>
+   
+              
+
+
+                <label for="province">Province</label>
+                <select id="province" required>
+                    <option value="" disabled selected>select province</option>
+                    <option value="Gauteng">Gauteng</option>
+                    <option value="Western Cape">Western Cape</option>
+                    <option value="Eastern Cape">Eastern Cape</option>
+                    <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                    <option value="Free State">Free State</option>
+                    <option value="Mpumalanga">Mpumalanga</option>
+                    <option value="Limpopo">Limpopo</option>
+                    <option value="North West">North West</option>
+                    <option value="Northern Cape">Northern Cape</option>
+                </select>
+
+                <label for="matricyear">Year of Matric</label>
+                <input type="number" id="matricyear" placeholder="e.g., 2024" required>
+
+                
+
+
+
+                
+<div id="form-step-2" class="form-step">
+<!-- Programme Selection -->
+<h2 id="programmeSection">Programme Selection</h2>
+
+<!-- ACADEMIC RESULTS UPLOAD -->
+<label for="matricResults">Upload Matric Results (PDF/Image)</label>
+<input type="file" id="matricResults" accept=".pdf,.jpg,.jpeg,.png" placeholder="Upload your matric results" required>
+
+<label for="grade11Subjects">Select Your Grade 12 Subjects</label>
+<button type="button" id="subjectToggleBtn" class="apply-btn" onclick="toggleGrade11Subjects()" style="width: 100%; margin-bottom: 10px; background: linear-gradient(90deg, #0ea5e9, #f97316, #0ea5e9, #f97316); background-size: 400% 400%; color: white; box-shadow: 0 0 20px rgba(14, 165, 233, 0.45), 0 0 30px rgba(249, 115, 22, 0.35); animation: ledPulse 4s ease infinite; font-size: 16px; padding: 12px;">Select Your Subjects ▼</button>
+<div id="grade11Subjects" class="subjects-panel" style="display: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: rgba(249, 115, 22, 0.1); border-radius: 12px; border: 1px solid rgba(249, 115, 22, 0.25); padding: 16px; margin-bottom: 20px;">
+    <p style="margin: 0 0 16px; color: #3b0de2; font-weight: 700;">Click the checkboxes to select your Grade 12 subjects, then enter the level for each selected subject.</p>
+    <div class="subject-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;">
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Siswat" onchange="updateSelectedSubjects()"><span>Siswat</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Siswat')">Enter Level</button><input type="number" id="level-siswat" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Siswat')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Life Sciences" onchange="updateSelectedSubjects()"><span>Life Sciences</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Life Sciences')">Enter Level</button><input type="number" id="level-life-sciences" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Life Sciences')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Mathematics" onchange="updateSelectedSubjects()"><span>Mathematics</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Mathematics')">Enter Level</button><input type="number" id="level-mathematics" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Mathematics')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Physical Sciences" onchange="updateSelectedSubjects()"><span>Physical Sciences</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Physical Sciences')">Enter Level</button><input type="number" id="level-physical-sciences" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Physical Sciences')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Life Orientation" onchange="updateSelectedSubjects()"><span>Life Orientation</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Life Orientation')">Enter Level</button><input type="number" id="level-life-orientation" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Life Orientation')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="English" onchange="updateSelectedSubjects()"><span>English</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('English')">Enter Level</button><input type="number" id="level-english" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('English')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Tourism" onchange="updateSelectedSubjects()"><span>Tourism</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Tourism')">Enter Level</button><input type="number" id="level-tourism" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Tourism')"></div>
+        </div>
+        <div class="subject-item" style="display: flex; align-items: center; gap: 10px; justify-content: space-between; background: rgba(59, 130, 246, 0.15); border-radius: 10px; padding: 12px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" name="grade11Subjects" value="Agricultural Sciences" onchange="updateSelectedSubjects()"><span>Agricultural Sciences</span></label>
+            <div style="display: flex; gap: 10px; align-items: center;"><button type="button" class="level-btn" onclick="editSubjectLevel('Agricultural Sciences')">Enter Level</button><input type="number" id="level-agricultural-sciences" class="subject-level-input" style="display:none; width: 80px;" min="1" max="7" placeholder="Level" onchange="storeSubjectLevel('Agricultural Sciences')"></div>
+        </div>
+    </div>
+    <button type="button" id="calculateApsBtn" class="apply-btn" onclick="proceedSubjectLevels()" style="width: 100%; margin-bottom: 12px; background: #0ea5e9; font-size: 16px; padding: 12px; color: white;">Proceed</button>
+    <div id="subjectLevelSummary" style="display: none; padding: 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); color: #0369a1; font-weight: 600;"></div>
+</div>
+<input type="hidden" id="selectedSubjects" name="selectedSubjects" required>
+<input type="hidden" id="subjectLevels" name="subjectLevels">
+
+<label id="apsLabel" for="apsScore">Enter Your APS Score (0-100)</label>
+<input type="number" id="apsScore" min="0" max="100" placeholder="e.g., 45" required onchange="checkCourseEligibility()">
+
+<!-- APS SCORE FEEDBACK -->
+<div id="apsStatus" style="display: none; margin: 20px 0; padding: 20px; border-radius: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3);">
+  <p style="color: #a78bfa; font-weight: bold; margin-bottom: 15px;">📊 Based on your APS score, you qualify for:</p>
+  <div id="qualifiedCourses" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+</div>
+
+<button id="courseToggleBtn" type="button" class="apply-btn" onclick="toggleCourses()" style="width: 100%; margin-bottom: 20px; background: linear-gradient(90deg, #0ea5e9, #f97316, #0ea5e9, #f97316); background-size: 400% 400%; color: white; box-shadow: 0 0 20px rgba(14, 165, 233, 0.45), 0 0 30px rgba(249, 115, 22, 0.35); animation: ledPulse 4s ease infinite; font-size: 16px; padding: 12px;">Click to Select Courses ▼</button>
+
+<select id="course" multiple required style="display: none;">
+
+    <option value="MBChB (Medicine)">MBChB (Medicine)</option>
+
+    <option value="Physiotherapy">Physiotherapy</option>
+
+    <option value="Occupational Therapy">
+        Occupational Therapy
+    </option>
+
+    <option value="Biokinetics">Biokinetics</option>
+
+    <option value="Mechanical Engineering">
+        Mechanical Engineering
+    </option>
+
+    <option value="Civil Engineering">
+        Civil Engineering
+    </option>
+
+    <option value="Electrical Engineering">
+        Electrical Engineering
+    </option>
+
+    <option value="Chemical Engineering">
+        Chemical Engineering
+    </option>
+
+    <option value="Computer Science">
+        Computer Science
+    </option>
+
+    <option value="Information Technology">
+        Information Technology
+    </option>
+
+    <option value="Software Engineering">
+        Software Engineering
+    </option>
+
+    <option value="Information Systems">
+        Information Systems
+    </option>
+
+</select>
+
+<!-- COURSE PANEL -->
+
+<div id="coursePanel" class="course-panel" style="max-height: 0; overflow: hidden; transition: 0.3s ease; background: rgba(56, 189, 248, 0.1); padding: 0 20px; border-radius: 12px; border: 1px solid #38bdf8; margin-top: 10px;">
+
+    <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 15px;">🏥 Health Sciences</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'MBChB (Medicine)')">MBChB (Medicine)</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Physiotherapy')">Physiotherapy</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Occupational Therapy')">Occupational Therapy</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Biokinetics')">Biokinetics</button>
+    </div>
+
+    <h3 style="color: #38bdf8; margin-bottom: 15px;">⚙️ Engineering</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Mechanical Engineering')">Mechanical Engineering</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Civil Engineering')">Civil Engineering</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Electrical Engineering')">Electrical Engineering</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Chemical Engineering')">Chemical Engineering</button>
+    </div>
+
+    <h3 style="color: #38bdf8; margin-bottom: 15px;">💻 Information Technology</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Computer Science')">Computer Science</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Information Technology')">Information Technology</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Software Engineering')">Software Engineering</button>
+        <button type="button" class="course-btn" onclick="selectCourse(this, 'Information Systems')">Information Systems</button>
+    </div>
+
+</div>
+
+   
+
+
+</div>
+
+                <div id="form-step-3" class="form-step">
+                <!-- Declaration -->
+                <h2 id="declarationSection">Declaration</h2>
+                <div style="background: rgba(56, 189, 248, 0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.2); margin-bottom: 20px;">
+                    <p style="font-size: 16px; line-height: 1.6; margin-bottom: 15px; color: #e2e8f0;">
+                        I hereby declare that all the information provided in this application form is true, accurate, and complete to the best of my knowledge. I understand that providing false information may result in the rejection of my application or other consequences.
+                    </p>
+                    <button type="button" id="selectBtn" class="declaration-btn" style="width: 100%; margin-bottom: 15px; background: #38bdf8; font-size: 16px; padding: 12px; color: white; border: none; border-radius: 8px; cursor: pointer;">Select ▼</button>
+                    <div id="responseButtons" style="display: none; gap: 10px; margin-bottom: 15px;">
+                        <button type="button" id="yesBtn" class="declaration-btn">Yes</button>
+                        <button type="button" id="noBtn" class="declaration-btn">No</button>
+                    </div>
+                    <div id="selectionStatus" style="text-align: center; color: #38bdf8; font-weight: bold; display: none; margin-top: 15px; padding: 15px; background: rgba(56, 189, 248, 0.15); border-radius: 8px;"></div>
+                    <input type="hidden" id="declarationAgreed" name="declarationAgreed" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Submit Application</button>
+                </div>
+
+            </form>
+
+           <div id="universitiesSection" class="section-step">
+           <section class="universities">
+
+    <h2>🔥 Live Applications - South African Universities</h2>
+
+    <!-- EASTERN CAPE -->
+    <h3>Eastern Cape</h3>
+    <table>
+        <tr>
+            <th>University</th>
+            <th>Apply Link</th>
+        </tr>
+        <tr>
+            <td>Nelson Mandela University</td>
+            <td><a href="https://www.mandela.ac.za/Study-at-Mandela/Apply" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Rhodes University</td>
+            <td><a href="https://www.ru.ac.za/admissiongateway/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>University of Fort Hare</td>
+            <td><a href="https://www.ufh.ac.za/apply/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Walter Sisulu University</td>
+            <td><a href="https://www.wsu.ac.za/apply/" target="_blank">Apply</a></td>
+        </tr>
+    </table>
+
+    <!-- FREE STATE -->
+    <h3>Free State</h3>
+    <table>
+        <tr>
+            <th>University</th>
+            <th>Apply Link</th>
+        </tr>
+        <tr>
+            <td>University of the Free State</td>
+            <td><a href="https://apply.ufs.ac.za/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Central University of Technology</td>
+            <td><a href="https://www.cut.ac.za/apply" target="_blank">Apply</a></td>
+        </tr>
+    </table>
+
+    <!-- GAUTENG -->
+    <h3>Gauteng</h3>
+    <table>
+        <tr>
+            <th>University</th>
+            <th>Apply Link</th>
+        </tr>
+        <tr>
+            <td>University of Johannesburg</td>
+            <td><a href="https://www.uj.ac.za/apply/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>University of Pretoria</td>
+            <td><a href="https://www.up.ac.za/online-application" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Wits University</td>
+            <td><a href="https://www.wits.ac.za/applications/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Tshwane University of Technology</td>
+            <td><a href="https://www.tut.ac.za/admission" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>University of South Africa</td>
+            <td><a href="https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission" target="_blank">Apply</a></td>
+        </tr>
+    </table>
+
+    <!-- KWAZULU-NATAL -->
+    <h3>KwaZulu-Natal</h3>
+    <table>
+        <tr>
+            <th>University</th>
+            <th>Apply Link</th>
+        </tr>
+        <tr>
+            <td>University of KwaZulu-Natal</td>
+            <td><a href="https://applications.ukzn.ac.za/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Durban University of Technology</td>
+            <td><a href="https://www.dut.ac.za/student_portal/online_application/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>University of Zululand</td>
+            <td><a href="https://www.unizulu.ac.za/apply/" target="_blank">Apply</a></td>
+        </tr>
+    </table>
+
+    <!-- BURSARIES -->
+    <h3>Bursaries</h3>
+    <table>
+        <tr>
+            <th>Bursary</th>
+            <th>Apply Link</th>
+        </tr>
+        <tr>
+            <td>NSFAS</td>
+            <td><a href="https://www.nsfas.org.za/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Standard Bank Bursary</td>
+            <td><a href="https://www.standardbank.co.za/southafrica/personal/products-and-services/bursaries" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Nedbank Bursary</td>
+            <td><a href="https://www.nedbank.co.za/content/nedbank/desktop/gt/en/personal/learn/bursaries.html" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Absa Bursary</td>
+            <td><a href="https://www.absa.co.za/personal/learn/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Sasol Bursary</td>
+            <td><a href="https://www.sasol.com/careers/bursaries" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Eskom Bursary</td>
+            <td><a href="https://www.eskom.co.za/careers/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Old Mutual Bursary</td>
+            <td><a href="https://www.oldmutual.co.za/careers/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>FNB Bursary</td>
+            <td><a href="https://www.fnb.co.za/personal/learn/bursaries.html" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>MTN Bursary</td>
+            <td><a href="https://www.mtn.co.za/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Telkom Bursary</td>
+            <td><a href="https://www.telkom.co.za/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+        <tr>
+            <td>Transnet Bursary</td>
+            <td><a href="https://www.transnet.co.za/careers/bursaries/" target="_blank">Apply</a></td>
+        </tr>
+    </table>
+
+</section>
+           </div>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS TRACKING TABLE -->
+    <section class="applications-section">
+        <h2>Your Applications</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>University</th>
+                        <th>Programme</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#APP001</td>
+                        <td>University of Cape Town</td>
+                        <td>MBChB (Medicine)</td>
+                        <td>15 Mar 2026</td>
+                        <td><span class="status-badge status-approved">Approved</span></td>
+                        <td>
+                            <button class="action-btn btn-view">View</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#APP002</td>
+                        <td>Wits University</td>
+                        <td>BSc Computer Science</td>
+                        <td>14 Mar 2026</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn btn-view">View</button>
+                            <button class="action-btn btn-edit">Edit</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#APP003</td>
+                        <td>University of Pretoria</td>
+                        <td>Mechanical Engineering</td>
+                        <td>13 Mar 2026</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn btn-view">View</button>
+                            <button class="action-btn btn-edit">Edit</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#APP004</td>
+                        <td>Stellenbosch University</td>
+                        <td>BSc Physiotherapy</td>
+                        <td>12 Mar 2026</td>
+                        <td><span class="status-badge status-rejected">Rejected</span></td>
+                        <td>
+                            <button class="action-btn btn-view">View</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    
+
+    <footer id="contact">
+      <div class="footer-container">
+
+        <div class="footer-brand">
+          <h2>AutoApply</h2>
+          <p>Your future starts here. Apply smarter, faster, and easier.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#apply">Apply</a>
+          <a href="#bursaries" onclick="toggleBursaries(); return false;">Bursaries</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-contact-details">
+          <div class="contact-card">
+            <h3>Co-Founder Contacts</h3>
+            <p><strong>Sipho Sethu Mimbin</strong></p>
+            <p>Cell: <a href="tel:+27794282863">079 428 2863</a></p>
+            <p>Email: <a href="mailto:siphosethumimbini1966@gmail.com">siphosethumimbini1966@gmail.com</a></p>
+            <p style="margin-top: 10px; font-size: 13px;">If a student wishes to report or write to the founders, please use the email or cellphone number above.</p>
+          </div>
+          <div class="contact-card">
+            <h3>Co-Founder Contacts</h3>
+            <p><strong>Junior Cwebe</strong></p>
+            <p>Cell: <a href="tel:+27765824258">076 582 4258</a></p>
+            <p>Email: <a href="mailto:junior@2gmail.com">junior@2gmail.com</a></p>
+            <p style="margin-top: 10px; font-size: 13px;">If a student wishes to report or write to the founders, please use the email or cellphone number above.</p>
+          </div>
+          <div class="contact-card">
+            <h3>Co-Founder Contacts</h3>
+            <p><strong>Ruddy Mashele</strong></p>
+            <p>Cell: <a href="tel:+277468150011">074 681 50011</a></p>
+            <p>Email: <a href="mailto:ruddy.m@2gmail.com">ruddy.m@2gmail.com</a></p>
+            <p style="margin-top: 10px; font-size: 13px;">If a student wishes to report or write to the founders, please use the email or cellphone number above.</p>
+          </div>
+          <div class="contact-card">
+            <h3>Call Center Details</h3>
+            <p>Cell: <a href="tel:+27822599001">082 259 9001</a></p>
+            <p>Email: <a href="mailto:autoapply@2026gmail.com">autoapply@2026gmail.com</a></p>
+            <p style="margin-top: 10px; font-size: 13px;">If a student wishes to report or write to the founders, please use the email or cellphone number above.</p>
+          </div>
+          <div class="contact-card">
+            <h3>Bursaries & NSFAS</h3>
+            <p>NSFAS Call Centre: <a href="tel:+27110000699">08000 0699</a></p>
+            <p>NSFAS Email: <a href="mailto:info@nsfas.org.za">info@nsfas.org.za</a></p>
+            <p>Bursaries support: <a href="mailto:help@autoapply.com">help@autoapply.com</a></p>
+            <p>Bursary links:</p>
+            <ul>
+              <li><a href="https://www.nsfas.org.za/" target="_blank">NSFAS official site</a></li>
+              <li><a href="https://my.nsfas.org.za/" target="_blank">NSFAS Apply portal</a></li>
+              <li><a href="https://www.bursaryportal.co.za/" target="_blank">BursaryPortal</a></li>
+              <li><a href="https://www.bursaries4u.co.za/bursaries" target="_blank">Bursaries4U</a></li>
+              <li><a href="https://fundalusanda.org.za/" target="_blank">Funda Lusanda</a></li>
+              <li><a href="https://fundalusaka.org.za/" target="_blank">Funda Lusaka</a></li>
+              <li><a href="https://www.bursarylist.co.za/" target="_blank">BursaryList</a></li>
+            </ul>
+          </div>
+          <div class="contact-card">
+            <h3>University Contacts</h3>
+            <p>UCT Admissions: <a href="mailto:admissions@uct.ac.za">admissions@uct.ac.za</a></p>
+            <p>Wits Admissions: <a href="mailto:info@wits.ac.za">info@wits.ac.za</a></p>
+            <p>UP Admissions: <a href="mailto:admissions@up.ac.za">admissions@up.ac.za</a></p>
+          </div>
+        </div>
+
+        <div id="bursaries" class="bursary-links" style="display: none; margin-top: 24px; padding: 28px; border-radius: 16px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.25); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);">
+          <h3 style="margin-bottom: 14px; color: #7dd3fc;">Available Bursaries</h3>
+          <p><a href="https://www.nsfas.org.za/" target="_blank">NSFAS</a> - National Student Financial Aid Scheme official portal</p>
+          <p><a href="https://my.nsfas.org.za/" target="_blank">NSFAS Apply</a> - direct student application portal</p>
+          <p><a href="https://www.bursaryportal.co.za/" target="_blank">Bursary Portal</a> - search South African bursary opportunities</p>
+          <p><a href="https://www.bursaries4u.co.za/bursaries" target="_blank">Bursaries4U</a> - direct bursary listings</p>
+          <p><a href="https://fundalusanda.org.za/" target="_blank">Funda Lusanda</a> - funding and bursary support</p>
+          <p><a href="https://www.bursarylist.co.za/" target="_blank">BursaryList</a> - bursary search listings</p>
+          <p><a href="https://www.studentsportal.org.za/" target="_blank">Students Portal</a> - local education funding and bursary news</p>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 AutoApply. All rights reserved.</p>
+          <p class="footer-motto">THE INNOVATION HUB</p>
+        </div>
+      </div>
+    </footer>
+
+<!-- Chatbot -->
+<div id="chatbot">
+    <div id="chatbot-toggle" onclick="toggleChatbot()">
+        💬 Chat Support
+    </div>
+    <div id="chatbot-window">
+        <div id="chatbot-header">
+            <span>AutoApply Support</span>
+            <button onclick="toggleChatbot()">✕</button>
+        </div>
+        <div id="chatbot-messages"></div>
+        <div id="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+</body>
+
+<script>
+
+
+let selectedCourses = [];
+let subjectLevels = {};
+
+let declarationAgreed = false;
+
+function toggleCourses() {
+    const panel = document.getElementById("coursePanel");
+    const button = document.getElementById("courseToggleBtn");
+    
+    if(panel.style.maxHeight === "0px" || panel.style.maxHeight === "") {
+        panel.style.maxHeight = "800px";
+        button.innerHTML = "Click to Select Courses ▲";
+        button.style.background = "#0ea5e9";
+    } else {
+        panel.style.maxHeight = "0px";
+        button.innerHTML = "Click to Select Courses ▼";
+        button.style.background = "#38bdf8";
+    }
+}
+
+function subjectId(subject) {
+    return subject.toLowerCase().replace(/\s+/g, '-');
+}
+
+function toggleGrade11Subjects() {
+    const panel = document.getElementById('grade11Subjects');
+    const button = document.getElementById('subjectToggleBtn');
+    if (panel.style.display === 'none' || panel.style.display === '') {
+        panel.style.display = 'block';
+        panel.style.maxHeight = '700px';
+        panel.style.overflowY = 'auto';
+        button.innerHTML = 'Select Your Subjects ▲';
+        button.style.background = '#d97706';
+    } else {
+        panel.style.maxHeight = '0px';
+        panel.style.display = 'none';
+        button.innerHTML = 'Select Your Subjects ▼';
+        button.style.background = '#f97316';
+    }
+}
+
+function updateSelectedSubjects() {
+    const checkboxes = document.querySelectorAll('input[name="grade11Subjects"]');
+    const selected = [];
+    checkboxes.forEach(checkbox => {
+        const id = `level-${subjectId(checkbox.value)}`;
+        const levelInput = document.getElementById(id);
+        if (checkbox.checked) {
+            selected.push(checkbox.value);
+            if (levelInput) {
+                levelInput.style.display = 'inline-flex';
+            }
+        } else {
+            if (levelInput) {
+                levelInput.style.display = 'none';
+                levelInput.value = '';
+            }
+            delete subjectLevels[checkbox.value];
+        }
+    });
+    document.getElementById('selectedSubjects').value = selected.join(', ');
+    document.getElementById('subjectLevels').value = JSON.stringify(subjectLevels);
+}
+
+function editSubjectLevel(subject) {
+    const input = document.getElementById(`level-${subjectId(subject)}`);
+    if (input) {
+        input.style.display = input.style.display === 'inline-flex' ? 'none' : 'inline-flex';
+        if (input.style.display === 'inline-flex') {
+            input.focus();
+        }
+    }
+}
+
+function storeSubjectLevel(subject) {
+    const input = document.getElementById(`level-${subjectId(subject)}`);
+    const value = parseInt(input.value, 10);
+    if (!isNaN(value) && value > 0) {
+        subjectLevels[subject] = value;
+    } else {
+        delete subjectLevels[subject];
+    }
+    document.getElementById('subjectLevels').value = JSON.stringify(subjectLevels);
+}
+
+function proceedSubjectLevels() {
+    const selected = document.querySelectorAll('input[name="grade11Subjects"]:checked');
+    if (selected.length === 0) {
+        alert('Please select at least one subject before proceeding.');
+        return;
+    }
+
+    let sum = 0;
+    const missing = [];
+
+    selected.forEach(checkbox => {
+        const subject = checkbox.value;
+        const level = subjectLevels[subject];
+        if (!level || level <= 0) {
+            missing.push(subject);
+        } else {
+            sum += level;
+        }
+    });
+
+    if (missing.length > 0) {
+        alert(`Please enter the level for: ${missing.join(', ')}.`);
+        return;
+    }
+
+    const apsInput = document.getElementById('apsScore');
+    const apsLabel = document.getElementById('apsLabel');
+    apsInput.value = sum;
+    apsLabel.textContent = `Enter Your APS Score (0-100) — Calculated: ${sum}`;
+    document.getElementById('subjectLevelSummary').style.display = 'block';
+    document.getElementById('subjectLevelSummary').textContent = `APS score set to ${sum} based on entered subject levels.`;
+    document.getElementById('subjectLevels').value = JSON.stringify(subjectLevels);
+    checkCourseEligibility();
+}
+
+const courseRequirements = {
+    'MBChB (Medicine)': { min: 42 },
+    'Physiotherapy': { min: 38 },
+    'Occupational Therapy': { min: 36 },
+    'Biokinetics': { min: 35 },
+    'Mechanical Engineering': { min: 35 },
+    'Civil Engineering': { min: 35 },
+    'Electrical Engineering': { min: 37 },
+    'Chemical Engineering': { min: 36 },
+    'Computer Science': { min: 32 },
+    'Information Technology': { min: 30 },
+    'Software Engineering': { min: 33 },
+    'Information Systems': { min: 31 }
+};
+
+function selectCourse(button, courseName) {
+
+    const courseDropdown =
+    document.getElementById("course");
+
+    const index =
+    selectedCourses.indexOf(courseName);
+
+    if(index === -1){
+
+        // ADD COURSE
+        selectedCourses.push(courseName);
+
+        button.classList.add("selected");
+
+    } else {
+
+        // REMOVE COURSE
+        selectedCourses.splice(index, 1);
+
+        button.classList.remove("selected");
+    }
+
+    // UPDATE DROPDOWN
+    for(let option of courseDropdown.options){
+
+        option.selected =
+        selectedCourses.includes(option.value);
+    }
+
+    console.log(selectedCourses);
+}
+
+function updateCourseButtons(qualifiedCourses) {
+    const buttons = document.querySelectorAll('#coursePanel .course-btn');
+    const courseDropdown = document.getElementById('course');
+
+    buttons.forEach(button => {
+        const courseName = button.textContent.trim();
+        if (qualifiedCourses.includes(courseName)) {
+            button.style.display = 'inline-flex';
+            button.disabled = false;
+        } else {
+            button.style.display = 'none';
+            button.disabled = true;
+
+            const index = selectedCourses.indexOf(courseName);
+            if (index !== -1) {
+                selectedCourses.splice(index, 1);
+            }
+
+            for (let option of courseDropdown.options) {
+                if (option.value === courseName) {
+                    option.selected = false;
+                }
+            }
+        }
+    });
+}
+
+
+function selectDeclaration(choice) {
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const hiddenInput = document.getElementById('declarationAgreed');
+    const selectBtn = document.getElementById('selectBtn');
+    const statusDiv = document.getElementById('selectionStatus');
+    const responseButtons = document.getElementById('responseButtons');
+    
+    if (choice === 'yes') {
+        declarationAgreed = true;
+        yesBtn.classList.add('selected');
+        noBtn.classList.remove('selected');
+        hiddenInput.value = 'yes';
+        selectBtn.innerHTML = 'Selected: Yes ✓';
+        selectBtn.style.background = '#22c55e';
+        statusDiv.innerHTML = '<strong>✓ Confirmed!</strong><br>You have agreed to the declaration. You can now submit your application.';
+        statusDiv.style.color = '#22c55e';
+        statusDiv.style.background = 'rgba(34, 197, 94, 0.15)';
+        statusDiv.style.display = 'block';
+        responseButtons.style.display = 'none';
+    } else {
+        declarationAgreed = false;
+        noBtn.classList.add('selected');
+        yesBtn.classList.remove('selected');
+        hiddenInput.value = 'no';
+        selectBtn.innerHTML = 'Selected: No ✗';
+        selectBtn.style.background = '#ef4444';
+        statusDiv.innerHTML = '<strong>✗ Not Agreed</strong><br>You must agree to the declaration to proceed with your application.';
+        statusDiv.style.color = '#ef4444';
+        statusDiv.style.background = 'rgba(239, 68, 68, 0.15)';
+        statusDiv.style.display = 'block';
+        responseButtons.style.display = 'none';
+    }
+}
+
+function toggleDeclarationButtons() {
+    const responseButtons = document.getElementById('responseButtons');
+    const selectBtn = document.getElementById('selectBtn');
+    
+    if (responseButtons.style.display === 'none' || responseButtons.style.display === '') {
+        responseButtons.style.display = 'flex';
+        selectBtn.innerHTML = 'Select ▲';
+        selectBtn.style.background = '#0ea5e9';
+    } else {
+        responseButtons.style.display = 'none';
+        selectBtn.innerHTML = 'Select ▼';
+        selectBtn.style.background = '#38bdf8';
+    }
+}
+
+function validateDeclaration() {
+    const selectedSubjects = document.getElementById('selectedSubjects').value;
+    if (!selectedSubjects) {
+        alert('Please select your Grade 12 subjects before submitting.');
+        return false;
+    }
+    if (!declarationAgreed) {
+        alert('You must agree to the declaration to submit the application.');
+        return false;
+    }
+    return true;
+}
+
+function togglePanel() {
+
+    const panel =
+    document.getElementById("livePanel");
+
+    const arrow =
+    document.getElementById("arrow");
+
+    if(panel && arrow){
+
+        panel.classList.toggle("active");
+
+        if(panel.classList.contains("active")){
+
+            arrow.innerHTML = "▲";
+
+        } else {
+
+            arrow.innerHTML = "▼";
+        }
+    }
+}
+
+// Add event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('selectBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        toggleDeclarationButtons();
+    });
+    document.getElementById('yesBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        selectDeclaration('yes');
+    });
+    document.getElementById('noBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        selectDeclaration('no');
+    });
+});
+
+// Chatbot functionality
+function toggleChatbot() {
+    const chatbot = document.getElementById('chatbot');
+    chatbot.classList.toggle('active');
+}
+
+function sendMessage() {
+    const input = document.getElementById('chatbot-input');
+    const message = input.value.trim();
+    if (message === '') return;
+
+    addMessage('user', message);
+    input.value = '';
+
+    // Simulate bot response
+    setTimeout(() => {
+        const response = getBotResponse(message);
+        addMessage('bot', response);
+    }, 1000);
+}
+
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+ 
+function addMessage(sender, message) {
+    const messagesDiv = document.getElementById('chatbot-messages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chatbot-message ${sender}`;
+    messageDiv.textContent = message;
+    messagesDiv.appendChild(messageDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function getBotResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    if (lowerMessage.includes('help') || lowerMessage.includes('difficult') || lowerMessage.includes('struggling')) {
+        return "I'm here to help! What specific difficulties are you facing with your application?";
+    } else if (lowerMessage.includes('course') || lowerMessage.includes('program')) {
+        return "For course selection, click the 'Click to Select Courses' button and choose your preferred programs. You can select multiple courses.";
+    } else if (lowerMessage.includes('university') || lowerMessage.includes('school')) {
+        return "You can choose your preferred university from the dropdown. We have partnerships with many South African universities.";
+    } else if (lowerMessage.includes('declaration')) {
+        return "The declaration requires you to confirm that all information is accurate. Click 'Select' and choose 'Yes' to agree.";
+    } else if (lowerMessage.includes('submit') || lowerMessage.includes('apply')) {
+        return "Once you've filled all fields and agreed to the declaration, click 'Submit Application' to complete your application.";
+    } else {
+        return "Thank you for your message. Our support team will get back to you soon. For immediate help, please provide more details about your issue.";
+    }
+}
+
+function toggleBursaries() {
+    const bursaryLinks = document.getElementById('bursaries');
+    if (bursaryLinks) {
+        bursaryLinks.style.display = 'block';
+        bursaryLinks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function checkCourseEligibility() {
+    const apsScoreInput = document.getElementById('apsScore').value;
+    const apsScore = parseInt(apsScoreInput);
+    const apsStatus = document.getElementById('apsStatus');
+    const qualifiedCoursesDiv = document.getElementById('qualifiedCourses');
+
+    // Define APS requirements for each course
+    const courseRequirements = {
+        'MBChB (Medicine)': { min: 42, max: 100 },
+        'Physiotherapy': { min: 38, max: 100 },
+        'Occupational Therapy': { min: 36, max: 100 },
+        'Biokinetics': { min: 35, max: 100 },
+        'Mechanical Engineering': { min: 35, max: 100 },
+        'Civil Engineering': { min: 35, max: 100 },
+        'Electrical Engineering': { min: 37, max: 100 },
+        'Chemical Engineering': { min: 36, max: 100 },
+        'Computer Science': { min: 32, max: 100 },
+        'Information Technology': { min: 30, max: 100 },
+        'Software Engineering': { min: 33, max: 100 },
+        'Information Systems': { min: 31, max: 100 }
+    };
+
+    if (!apsScore || apsScore < 0 || apsScore > 100) {
+        apsStatus.style.display = 'none';
+        return;
+    }
+
+    const qualified = [];
+    for (const [course, requirement] of Object.entries(courseRequirements)) {
+        if (apsScore >= requirement.min) {
+            qualified.push(course);
+        }
+    }
+
+    updateCourseButtons(qualified);
+
+    if (qualified.length > 0) {
+        qualifiedCoursesDiv.innerHTML = qualified.map(course => 
+            `<span style="background: #22c55e; color: white; padding: 8px 12px; border-radius: 8px; font-weight: 600;">${course}</span>`
+        ).join('');
+        apsStatus.style.display = 'block';
+        apsStatus.innerHTML = `<p style="color: #a78bfa; font-weight: bold; margin-bottom: 15px;">✓ Based on your APS score of ${apsScore}, you qualify for these courses:</p><div id="qualifiedCourses" style="display: flex; flex-wrap: wrap; gap: 10px;">${qualifiedCoursesDiv.innerHTML}</div><p style="margin-top: 16px; color: #cbd5e1;">You can select more than one course from the filtered list below.</p>`;
+
+        const panel = document.getElementById('coursePanel');
+        const courseToggleBtn = document.getElementById('courseToggleBtn');
+        if (panel && courseToggleBtn) {
+            panel.style.maxHeight = '800px';
+            courseToggleBtn.innerHTML = 'Click to Select Courses ▲';
+            courseToggleBtn.style.background = '#0ea5e9';
+        }
+    } else {
+        qualifiedCoursesDiv.innerHTML = `<span style="background: #ef4444; color: white; padding: 8px 12px; border-radius: 8px; font-weight: 600;">APS score too low. Minimum required: 30</span>`;
+        apsStatus.style.display = 'block';
+        apsStatus.innerHTML = `<p style="color: #ef4444; font-weight: bold; margin-bottom: 15px;">✗ Your APS score of ${apsScore} does not meet requirements</p><div id="qualifiedCourses">${qualifiedCoursesDiv.innerHTML}</div>`;
+
+        const panel = document.getElementById('coursePanel');
+        const courseToggleBtn = document.getElementById('courseToggleBtn');
+        if (panel && courseToggleBtn) {
+            panel.style.maxHeight = '0px';
+            courseToggleBtn.innerHTML = 'Click to Select Courses ▼';
+            courseToggleBtn.style.background = '#38bdf8';
+        }
+    }
+}
+
+</script>
